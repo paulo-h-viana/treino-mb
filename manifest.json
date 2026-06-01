@@ -1,0 +1,17 @@
+{
+  "name": "Treino Muscle Bear — Paulo",
+  "short_name": "Treino MB",
+  "description": "Programa de treino personalizado — Do Zero ao Muscle Bear",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#c0392b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

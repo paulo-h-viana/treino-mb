@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino Muscle Bear — Paulo</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Treino MB">
+<meta name="theme-color" content="#c0392b">
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --iron: #1a1a1a;
+    --rust: #c0392b;
+    --amber: #e67e22;
+    --cream: #f5f0e8;
+    --steel: #2c2c2c;
+    --mid: #3d3d3d;
+    --muted: #888;
+    --accent: #e8d5b0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--iron);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 40%, #2a1a0a 100%);
+    padding: 60px 24px 40px;
+    text-align: center;
+    position: relative;
+    border-bottom: 3px solid var(--rust);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 41px
+    );
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--rust);
+    color: #fff;
+    font-family: 'Anton', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 5px 16px;
+    margin-bottom: 20px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(42px, 10vw, 90px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--cream);
+    text-shadow: 4px 4px 0px var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span {
+    color: var(--amber);
+    display: block;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* INTRO CARDS */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    background: #111;
+    border-bottom: 2px solid #333;
+  }
+
+  .intro-card {
+    background: var(--steel);
+    padding: 24px 20px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .intro-card:hover { background: var(--mid); }
+
+  .intro-card .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .intro-card .label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .intro-card .value {
+    font-family: 'Anton', sans-serif;
+    font-size: 18px;
+    color: var(--amber);
+  }
+
+  /* SECTION */
+  .section {
+    padding: 48px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 16px;
+  }
+
+  .day-number {
+    font-family: 'Anton', sans-serif;
+    font-size: 60px;
+    color: var(--rust);
+    line-height: 1;
+    min-width: 60px;
+    opacity: 0.9;
+  }
+
+  .day-info .day-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .day-info h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  .day-info .day-focus {
+    font-size: 13px;
+    color: var(--amber);
+    margin-top: 2px;
+  }
+
+  /* EXERCISE CARD */
+  .exercise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exercise-card {
+    background: var(--steel);
+    border-left: 4px solid var(--rust);
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .exercise-card:hover {
+    background: var(--mid);
+    border-left-color: var(--amber);
+  }
+
+  .exercise-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .exercise-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .exercise-meta {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .sets-reps {
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    color: var(--amber);
+    display: block;
+  }
+
+  .load-tag {
+    display: inline-block;
+    background: rgba(192,57,43,0.2);
+    border: 1px solid var(--rust);
+    color: var(--cream);
+    font-size: 10px;
+    padding: 2px 8px;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* VIDEO BUTTON */
+  .video-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 60, 60, 0.1);
+    border: 1px solid rgba(255, 80, 80, 0.3);
+    color: #ff6655;
+    font-size: 11px;
+    padding: 5px 10px;
+    text-decoration: none;
+    margin-top: 9px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    transition: background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .video-btn:hover, .video-btn:active { background: rgba(255, 60, 60, 0.25); }
+  .video-btn::before { content: '▶'; font-size: 9px; }
+
+  /* REST CARD */
+  .rest-card {
+    background: #111;
+    border: 1px dashed #333;
+    padding: 32px;
+    text-align: center;
+    margin: 40px 0;
+  }
+
+  .rest-card .rest-icon { font-size: 36px; margin-bottom: 8px; }
+  .rest-card h3 { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 1px; color: var(--muted); }
+  .rest-card p { font-size: 13px; color: #555; margin-top: 6px; }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .tip-card {
+    background: var(--steel);
+    padding: 20px;
+    border-top: 3px solid var(--amber);
+  }
+
+  .tip-card h4 {
+    font-family: 'Anton', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--amber);
+  }
+
+  .tip-card ul {
+    list-style: none;
+    font-size: 13px;
+    color: #aaa;
+    line-height: 2;
+  }
+
+  .tip-card ul li::before {
+    content: '→ ';
+    color: var(--rust);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 2px;
+    background: linear-gradient(to right, var(--rust), transparent);
+    margin: 0 24px;
+  }
+
+  /* PROGRESSION */
+  .prog-section {
+    background: #111;
+    border: 1px solid #2a2a2a;
+    padding: 28px;
+    margin-top: 16px;
+  }
+
+  .prog-section h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 20px;
+    color: var(--rust);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .prog-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+    align-items: start;
+  }
+
+  .prog-row:last-child { border-bottom: none; }
+
+  .prog-week {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    color: var(--amber);
+  }
+
+  .prog-text {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid #222;
+    color: #444;
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  /* SECTION SEPARATOR */
+  .section + .section { padding-top: 0; }
+  .week-tag {
+    background: var(--rust);
+    color: #fff;
+    font-family: 'Anton', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    display: inline-block;
+    margin-bottom: 32px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+  }
+
+  @media (max-width: 480px) {
+    .exercise-card { grid-template-columns: 1fr; }
+    .exercise-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">PROGRAMA DE TREINO PERSONALIZADO</div>
+  <h1>DO ZERO<span>AO MUSCLE BEAR</span></h1>
+  <p>Treino para iniciante sedentário com foco em ganho de massa e força. Cargas iniciais conservadoras — o objetivo é aprender o movimento primeiro.</p>
+</div>
+
+<!-- STATS -->
+<div class="intro-grid">
+  <div class="intro-card">
+    <div class="icon">📅</div>
+    <div class="label">Frequência</div>
+    <div class="value">3x por semana</div>
+  </div>
+  <div class="intro-card">
+    <div class="icon">⏱️</div>
+    <div class="label">Duração</div>
+    <div class="value">~60 minutos</div>
+  </div>
+  <div class="intro-card">
+    <div class="icon">🎯</div>
+    <div class="label">Objetivo</div>
+    <div class="value">Muscle Bear</div>
+  </div>
+  <div class="intro-card">
+    <div class="icon">📈</div>
+    <div class="label">Nível</div>
+    <div class="value">Iniciante</div>
+  </div>
+  <div class="intro-card">
+    <div class="icon">🔁</div>
+    <div class="label">Divisão</div>
+    <div class="value">Full Body A/B</div>
+  </div>
+</div>
+
+<!-- DIA A -->
+<div class="section">
+  <div class="week-tag">TREINO A — SEG / QUI</div>
+  <div class="section-header">
+    <div class="day-number">A</div>
+    <div class="day-info">
+      <div class="day-label">Treino A</div>
+      <h2>PEITO · COSTAS · OMBRO</h2>
+      <div class="day-focus">+ Bíceps e Tríceps como apoio</div>
+    </div>
+  </div>
+
+  <div class="exercise-list">
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">🔥 Aquecimento — Esteira ou Bicicleta</div>
+        <div class="exercise-desc">Ritmo leve. Só pra aquecer o corpo e preparar as articulações.</div>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">10 min</span>
+        <span class="load-tag">LEVE</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Supino na Máquina (Chest Press)</div>
+        <div class="exercise-desc">Prefira a máquina no início — mais seguro e ajuda a aprender o movimento. Desça devagar, suba com força.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=qmSOsrheLEg" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">20–30 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Remada na Máquina (Seated Row)</div>
+        <div class="exercise-desc">Puxe os cotovelos pra trás, não os braços. Mantenha o peito firme no apoio. Foco em sentir as costas.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=yOJVHH7MrcY" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">25–35 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Desenvolvimento de Ombros na Máquina</div>
+        <div class="exercise-desc">Empurra pra cima sem travar o cotovelo no topo. Desça controlado. Não levante o trapézio.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=TOQ9BpuPFuw" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">15–25 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Puxada na Máquina / Lat Pulldown</div>
+        <div class="exercise-desc">Puxe a barra até o peito. Abre bem o peito. Ótimo pra construir aquela largura de costas que define o corpo.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=V-Z_RntYhZg" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 10</span>
+        <span class="load-tag">25–40 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Rosca Direta com Halteres</div>
+        <div class="exercise-desc">Cotovelo fixo ao lado do corpo. Gire o pulso na subida. Desce sem jogar o peso.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=GC7zvd1yx80" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">6–10 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Tríceps Pulley (corda ou barra)</div>
+        <div class="exercise-desc">Cotovelo fixo. Empurra o cabo pra baixo até estender o braço. Sente queimar aí, tá bem.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=KhK5HWJfsrQ" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">15–20 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Prancha (Plank)</div>
+        <div class="exercise-desc">Core é fundamental pra tudo. Apoio nos antebraços e ponta dos pés. Barriga contraída, não deixa o bumbum subir.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=ESznfgPnNIo" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 20s</span>
+        <span class="load-tag">PESO CORPORAL</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DIA B -->
+<div class="section">
+  <div class="week-tag">TREINO B — QUA / SEX</div>
+  <div class="section-header">
+    <div class="day-number">B</div>
+    <div class="day-info">
+      <div class="day-label">Treino B</div>
+      <h2>PERNAS · GLÚTEO · CORE</h2>
+      <div class="day-focus">+ Lombar e Abdômen</div>
+    </div>
+  </div>
+
+  <div class="exercise-list">
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">🔥 Aquecimento — Esteira ou Bicicleta</div>
+        <div class="exercise-desc">Aqueça bem as pernas. Pode adicionar agachamento sem peso pra soltar o joelho e quadril.</div>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">10 min</span>
+        <span class="load-tag">LEVE</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Leg Press 45°</div>
+        <div class="exercise-desc">Melhor amigo do iniciante. Pés na largura dos ombros. Desce até ~90° e empurra. Não trave o joelho no topo.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=waAxlYvtCcI" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">40–80 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Cadeira Extensora (Leg Extension)</div>
+        <div class="exercise-desc">Isola o quadríceps. Sobe com força, desce devagar (2–3 segundos). Ótimo pra fortalecer o joelho.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=Svq2T3L9oKo" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">20–30 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Cadeira Flexora (Leg Curl)</div>
+        <div class="exercise-desc">Isola o posterior da coxa. Desce controlado. Sedentário costuma ter esse músculo fraco — dê atenção.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=E59lnzU_LE4" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">15–25 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Glúteo na Máquina (Abdutor ou Glúteo Coice)</div>
+        <div class="exercise-desc">Glúteo forte = postura melhor + coluna mais protegida. Ideal pra quem fica muito sentado.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=gPDntkB838U" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 15</span>
+        <span class="load-tag">20–35 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Panturrilha na Máquina (Calf Raise)</div>
+        <div class="exercise-desc">Sobe na ponta do pé e desce bem abaixo. Não tem pressa. Essa galera esquece de treinar panturrilha.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=mwglUoVSx4A" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 15</span>
+        <span class="load-tag">40–60 kg</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Hiperextensão Lombar</div>
+        <div class="exercise-desc">Fortalece a lombar — essencial pra quem trabalha sentado. Sobe até ficar alinhado com o corpo, não force acima.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=6Bg5woPBEA8" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 12</span>
+        <span class="load-tag">PESO CORPORAL</span>
+      </div>
+    </div>
+
+    <div class="exercise-card">
+      <div>
+        <div class="exercise-name">Abdominal Crunch na Máquina</div>
+        <div class="exercise-desc">Mais seguro que o chão pro iniciante. Faz devagar, sente contrair o abdômen. Não usa impulso.</div>
+        <a class="video-btn" href="https://www.youtube.com/watch?v=pR7WtwTOOTw" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+      </div>
+      <div class="exercise-meta">
+        <span class="sets-reps">3 × 15</span>
+        <span class="load-tag">10–20 kg</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DESCANSO -->
+<div class="section" style="padding-top: 0;">
+  <div class="rest-card">
+    <div class="rest-icon">😴</div>
+    <h3>DESCANSO ENTRE SÉRIES: 60–90 SEGUNDOS</h3>
+    <p>Não se sente o treino no descanso — se sente na evolução. Respeite o intervalo.</p>
+  </div>
+</div>
+
+<!-- PROGRESSÃO -->
+<div class="section" style="padding-top: 0;">
+  <div class="section-header">
+    <div class="day-number" style="font-size: 40px;">📈</div>
+    <div class="day-info">
+      <div class="day-label">Como evoluir</div>
+      <h2>PROGRESSÃO DE CARGA</h2>
+      <div class="day-focus">O segredo do muscle bear tá na consistência</div>
+    </div>
+  </div>
+
+  <div class="prog-section">
+    <h3>SEMANA A SEMANA</h3>
+
+    <div class="prog-row">
+      <div class="prog-week">S1–S2</div>
+      <div class="prog-text">Aprenda os movimentos. Não se preocupe com carga. O mais importante agora é executar certo. Se terminar os 12 reps fácil, pode aumentar 2–5 kg na próxima semana.</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-week">S3–S4</div>
+      <div class="prog-text">Aumente gradualmente. Se conseguiu 3×12 com facilidade em dois treinos seguidos, suba a carga. Se não conseguiu fechar as séries, mantém o peso.</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-week">S5–S8</div>
+      <div class="prog-text">Você vai sentir uma evolução real aqui. O corpo vai estar mais acostumado. Pode começar a variar os exercícios ou adicionar séries extras nos grupos que precisa mais.</div>
+    </div>
+    <div class="prog-row">
+      <div class="prog-week">S9+</div>
+      <div class="prog-text">Hora de conversar com um personal e avaliar o que tá funcionando. Talvez mudar a divisão pra A/B/C ou incluir exercícios compostos como agachamento livre e levantamento terra.</div>
+    </div>
+  </div>
+</div>
+
+<!-- DICAS -->
+<div class="section" style="padding-top: 0;">
+  <div class="section-header">
+    <div class="day-number" style="font-size: 40px;">💡</div>
+    <div class="day-info">
+      <div class="day-label">Fora da academia</div>
+      <h2>DICAS ESSENCIAIS</h2>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h4>🥩 NUTRIÇÃO</h4>
+      <ul>
+        <li>Coma proteína em toda refeição</li>
+        <li>Mínimo 1,5–2g de proteína por kg de peso</li>
+        <li>Não precisa dieta restritiva agora</li>
+        <li>Evite pular refeições</li>
+        <li>Hidrate — mínimo 2L de água por dia</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h4>😴 DESCANSO</h4>
+      <ul>
+        <li>Músculo cresce no descanso, não na academia</li>
+        <li>Durma 7–8h por noite</li>
+        <li>Não treine o mesmo grupo dois dias seguidos</li>
+        <li>Dor muscular leve é normal</li>
+        <li>Dor articular = pare e investigue</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h4>🧠 MENTALIDADE</h4>
+      <ul>
+        <li>Consistência > intensidade</li>
+        <li>Não compare com ninguém na academia</li>
+        <li>3 meses pra ver resultado visível</li>
+        <li>Muscle bear é uma jornada longa</li>
+        <li>Cada treino conta, mesmo os ruins</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h4>🪑 PARA QUEM SENTA MUITO</h4>
+      <ul>
+        <li>Mobilidade de quadril toda semana</li>
+        <li>Alongue o psoas (flexor do quadril)</li>
+        <li>Fortaleça glúteo — é prioridade</li>
+        <li>Corrija a postura no trabalho</li>
+        <li>Levanta da cadeira a cada 1h</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Treino montado para perfil iniciante sedentário com objetivo muscle bear. Consulte um profissional de educação física para avaliação presencial. 🐻
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+</script>
+</body>
+</html>
