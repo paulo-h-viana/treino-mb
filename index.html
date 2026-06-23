@@ -2,751 +2,1043 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Treino Muscle Bear — Paulo</title>
-
-<!-- PWA -->
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Treino MB">
-<meta name="theme-color" content="#c0392b">
-
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Muscle Bear">
+<title>Treino Muscle Bear</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --iron: #1a1a1a;
-    --rust: #c0392b;
-    --amber: #e67e22;
-    --cream: #f5f0e8;
-    --steel: #2c2c2c;
-    --mid: #3d3d3d;
-    --muted: #888;
-    --accent: #e8d5b0;
+    --bg: #111214;
+    --surface: #1c1e22;
+    --surface2: #242629;
+    --border: #2e3035;
+    --red: #e03c3c;
+    --amber: #f0a500;
+    --green: #3cb878;
+    --text: #f0ede8;
+    --muted: #7a7d85;
+    --tab-h: 68px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  body {
-    background: var(--iron);
-    color: var(--cream);
-    font-family: 'DM Sans', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    height: 100%;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* HERO */
-  .hero {
-    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 40%, #2a1a0a 100%);
-    padding: 60px 24px 40px;
-    text-align: center;
-    position: relative;
-    border-bottom: 3px solid var(--rust);
-    overflow: hidden;
+  /* SPLASH */
+  #splash {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 999;
+    transition: opacity 0.5s;
   }
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 40px,
-      rgba(255,255,255,0.015) 40px,
-      rgba(255,255,255,0.015) 41px
-    );
-  }
-
-  .badge {
-    display: inline-block;
-    background: var(--rust);
-    color: #fff;
-    font-family: 'Anton', sans-serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    padding: 5px 16px;
-    margin-bottom: 20px;
-    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
-  }
-
-  .hero h1 {
-    font-family: 'Anton', sans-serif;
-    font-size: clamp(42px, 10vw, 90px);
+  #splash .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 52px;
     line-height: 0.9;
-    letter-spacing: 2px;
-    color: var(--cream);
-    text-shadow: 4px 4px 0px var(--rust);
-    margin-bottom: 16px;
-  }
-
-  .hero h1 span {
-    color: var(--amber);
-    display: block;
-  }
-
-  .hero p {
-    color: var(--muted);
-    font-size: 14px;
-    max-width: 440px;
-    margin: 0 auto;
-    line-height: 1.7;
-    font-style: italic;
-  }
-
-  /* INTRO CARDS */
-  .intro-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2px;
-    background: #111;
-    border-bottom: 2px solid #333;
-  }
-
-  .intro-card {
-    background: var(--steel);
-    padding: 24px 20px;
     text-align: center;
-    transition: background 0.2s;
-  }
-
-  .intro-card:hover { background: var(--mid); }
-
-  .intro-card .icon {
-    font-size: 28px;
-    margin-bottom: 8px;
-  }
-
-  .intro-card .label {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .intro-card .value {
-    font-family: 'Anton', sans-serif;
-    font-size: 18px;
-    color: var(--amber);
-  }
-
-  /* SECTION */
-  .section {
-    padding: 48px 24px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 32px;
-    border-bottom: 1px solid #333;
-    padding-bottom: 16px;
-  }
-
-  .day-number {
-    font-family: 'Anton', sans-serif;
-    font-size: 60px;
-    color: var(--rust);
-    line-height: 1;
-    min-width: 60px;
-    opacity: 0.9;
-  }
-
-  .day-info .day-label {
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  .day-info h2 {
-    font-family: 'Anton', sans-serif;
-    font-size: 28px;
     letter-spacing: 1px;
   }
 
-  .day-info .day-focus {
-    font-size: 13px;
-    color: var(--amber);
-    margin-top: 2px;
+  #splash .logo span { color: var(--amber); display: block; }
+  #splash p { color: var(--muted); font-size: 12px; margin-top: 16px; letter-spacing: 2px; text-transform: uppercase; }
+
+  #splash .bear { font-size: 64px; margin-bottom: 16px; animation: pulse 1s ease-in-out infinite; }
+
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+  /* MAIN */
+  #app { height: 100vh; display: flex; flex-direction: column; }
+
+  /* HEADER */
+  .header {
+    background: var(--surface);
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    padding-top: max(16px, env(safe-area-inset-top));
+    flex-shrink: 0;
   }
 
-  /* EXERCISE CARD */
-  .exercise-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .exercise-card {
-    background: var(--steel);
-    border-left: 4px solid var(--rust);
-    padding: 16px 20px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 12px;
-    transition: border-color 0.2s, background 0.2s;
-    cursor: default;
-  }
-
-  .exercise-card:hover {
-    background: var(--mid);
-    border-left-color: var(--amber);
-  }
-
-  .exercise-name {
-    font-weight: 600;
-    font-size: 15px;
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 4px;
   }
 
-  .exercise-desc {
+  .header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px; font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+
+  .header h1 span { color: var(--amber); }
+
+  .header .badge-ev {
+    background: rgba(240,165,0,0.12);
+    border: 1px solid rgba(240,165,0,0.3);
+    color: var(--amber);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .header .sub {
+    color: var(--muted);
     font-size: 12px;
+    font-weight: 400;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--text);
+  }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 20%; right: 20%;
+    height: 2px;
+    background: var(--red);
+    border-radius: 2px 2px 0 0;
+  }
+
+  /* SCROLL AREA */
+  .page {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 16px 24px;
+    padding-bottom: calc(24px + var(--safe-bottom));
+  }
+
+  .page.active { display: block; }
+
+  /* WEEK STRIP */
+  .week-strip {
+    background: var(--red);
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .week-strip .wlabel {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .week-strip .wsub {
+    font-size: 11px;
+    opacity: 0.85;
+  }
+
+  /* SCIENCE BOX */
+  .science-box {
+    background: rgba(240,165,0,0.07);
+    border: 1px solid rgba(240,165,0,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 11.5px;
+    color: #c8b97a;
+    line-height: 1.6;
+  }
+
+  .science-box strong { color: var(--amber); font-weight: 600; }
+
+  /* EXERCISE CARD */
+  .ex-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .ex-card-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ex-num {
+    width: 32px; height: 32px;
+    background: var(--red);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .ex-num.warm { background: #2a5c3f; color: #3cb878; }
+
+  .ex-info { flex: 1; min-width: 0; }
+
+  .ex-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+
+  .ex-meta {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-series { background: rgba(224,60,60,0.2); color: #e07070; }
+  .tag-load { background: rgba(240,165,0,0.15); color: var(--amber); }
+  .tag-bw { background: rgba(60,184,120,0.15); color: var(--green); }
+  .tag-rest { background: rgba(120,120,180,0.15); color: #a0a0d0; }
+
+  .ex-chevron {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+
+  .ex-card.expanded .ex-chevron { transform: rotate(180deg); }
+
+  /* DETAIL */
+  .ex-detail {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .ex-card.expanded .ex-detail { display: block; }
+
+  @keyframes fadeIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:translateY(0)} }
+
+  .ex-how {
+    font-size: 13px;
+    color: #b8b5b0;
+    line-height: 1.7;
+    margin-top: 12px;
+    margin-bottom: 14px;
+  }
+
+  .ex-how strong { color: var(--text); font-weight: 600; }
+
+  .yt-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 0;
+    background: #ff0000;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .yt-btn:active { opacity: 0.8; }
+
+  .yt-icon { font-size: 18px; }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+  }
+
+  /* TIPS PAGE */
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .tip-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .tip-card h3 .ico { margin-right: 6px; }
+
+  .tip-row {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: #b8b5b0;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+
+  .tip-row:last-child { border-bottom: none; }
+
+  .tip-row .tip-ico { flex-shrink: 0; width: 18px; text-align: center; margin-top: 1px; }
+
+  .prog-week {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+
+  .prog-wnum {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px; font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    min-width: 44px;
+  }
+
+  .prog-wtext { font-size: 13px; color: #b8b5b0; line-height: 1.6; }
+  .prog-wtext strong { color: var(--text); font-weight: 600; }
+
+  /* REFS */
+  .ref-card {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
     color: var(--muted);
     line-height: 1.5;
   }
 
-  .exercise-meta {
-    text-align: right;
-    white-space: nowrap;
-  }
+  .ref-card strong { color: #a0a0c0; }
 
-  .sets-reps {
-    font-family: 'Anton', sans-serif;
-    font-size: 20px;
-    color: var(--amber);
-    display: block;
-  }
-
-  .load-tag {
-    display: inline-block;
-    background: rgba(192,57,43,0.2);
-    border: 1px solid var(--rust);
-    color: var(--cream);
-    font-size: 10px;
-    padding: 2px 8px;
-    margin-top: 4px;
-    letter-spacing: 1px;
-  }
-
-  /* VIDEO BUTTON */
-  .video-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: rgba(255, 60, 60, 0.1);
-    border: 1px solid rgba(255, 80, 80, 0.3);
-    color: #ff6655;
-    font-size: 11px;
-    padding: 5px 10px;
-    text-decoration: none;
-    margin-top: 9px;
-    border-radius: 3px;
-    letter-spacing: 0.5px;
-    font-weight: 600;
-    transition: background 0.2s;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .video-btn:hover, .video-btn:active { background: rgba(255, 60, 60, 0.25); }
-  .video-btn::before { content: '▶'; font-size: 9px; }
-
-  /* REST CARD */
-  .rest-card {
-    background: #111;
-    border: 1px dashed #333;
-    padding: 32px;
-    text-align: center;
-    margin: 40px 0;
-  }
-
-  .rest-card .rest-icon { font-size: 36px; margin-bottom: 8px; }
-  .rest-card h3 { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 1px; color: var(--muted); }
-  .rest-card p { font-size: 13px; color: #555; margin-top: 6px; }
-
-  /* TIPS */
-  .tips-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-    margin-top: 16px;
-  }
-
-  .tip-card {
-    background: var(--steel);
-    padding: 20px;
-    border-top: 3px solid var(--amber);
-  }
-
-  .tip-card h4 {
-    font-family: 'Anton', sans-serif;
-    font-size: 16px;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-    color: var(--amber);
-  }
-
-  .tip-card ul {
-    list-style: none;
-    font-size: 13px;
-    color: #aaa;
-    line-height: 2;
-  }
-
-  .tip-card ul li::before {
-    content: '→ ';
-    color: var(--rust);
-  }
-
-  /* DIVIDER */
-  .divider {
-    height: 2px;
-    background: linear-gradient(to right, var(--rust), transparent);
-    margin: 0 24px;
-  }
-
-  /* PROGRESSION */
-  .prog-section {
-    background: #111;
-    border: 1px solid #2a2a2a;
-    padding: 28px;
-    margin-top: 16px;
-  }
-
-  .prog-section h3 {
-    font-family: 'Anton', sans-serif;
-    font-size: 20px;
-    color: var(--rust);
+  /* PROGRESS BAR */
+  .prog-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
     margin-bottom: 16px;
-    letter-spacing: 1px;
   }
 
-  .prog-row {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid #222;
-    align-items: start;
+  .prog-bar-label {
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 8px; font-weight: 500;
   }
 
-  .prog-row:last-child { border-bottom: none; }
-
-  .prog-week {
-    font-family: 'Anton', sans-serif;
-    font-size: 22px;
-    color: var(--amber);
+  .prog-bar-row {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
   }
 
-  .prog-text {
-    font-size: 13px;
-    color: #aaa;
-    line-height: 1.6;
+  .prog-bar-name { font-size: 12px; min-width: 80px; color: #b8b5b0; }
+
+  .prog-bar {
+    flex: 1; height: 6px;
+    background: var(--border);
+    border-radius: 3px; overflow: hidden;
   }
 
-  /* FOOTER */
-  .footer {
-    text-align: center;
-    padding: 40px 24px;
-    border-top: 1px solid #222;
-    color: #444;
+  .prog-bar-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--red), var(--amber));
+  }
+
+  .prog-bar-val { font-size: 11px; color: var(--amber); font-weight: 600; min-width: 36px; text-align: right; }
+
+  /* RPE GUIDE */
+  .rpe-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-top: 4px;
+  }
+
+  .rpe-item {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 10px 12px;
     font-size: 12px;
-    font-style: italic;
   }
 
-  /* SECTION SEPARATOR */
-  .section + .section { padding-top: 0; }
-  .week-tag {
-    background: var(--rust);
-    color: #fff;
-    font-family: 'Anton', sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    padding: 4px 14px;
-    display: inline-block;
-    margin-bottom: 32px;
-    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+  .rpe-item .rpe-n {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 900;
+    line-height: 1;
+    margin-bottom: 2px;
   }
 
-  @media (max-width: 480px) {
-    .exercise-card { grid-template-columns: 1fr; }
-    .exercise-meta { text-align: left; }
-  }
+  .rpe-item.easy .rpe-n { color: var(--green); }
+  .rpe-item.ok .rpe-n { color: var(--amber); }
+  .rpe-item.hard .rpe-n { color: var(--red); }
+  .rpe-item.stop .rpe-n { color: #e07070; }
+
+  .rpe-item p { color: var(--muted); line-height: 1.4; }
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="badge">PROGRAMA DE TREINO PERSONALIZADO</div>
-  <h1>DO ZERO<span>AO MUSCLE BEAR</span></h1>
-  <p>Treino para iniciante sedentário com foco em ganho de massa e força. Cargas iniciais conservadoras — o objetivo é aprender o movimento primeiro.</p>
+<!-- SPLASH -->
+<div id="splash">
+  <div class="bear">🐻</div>
+  <div class="logo">MUSCLE<span>BEAR</span></div>
+  <p>Treino baseado em evidência</p>
 </div>
 
-<!-- STATS -->
-<div class="intro-grid">
-  <div class="intro-card">
-    <div class="icon">📅</div>
-    <div class="label">Frequência</div>
-    <div class="value">3x por semana</div>
-  </div>
-  <div class="intro-card">
-    <div class="icon">⏱️</div>
-    <div class="label">Duração</div>
-    <div class="value">~60 minutos</div>
-  </div>
-  <div class="intro-card">
-    <div class="icon">🎯</div>
-    <div class="label">Objetivo</div>
-    <div class="value">Muscle Bear</div>
-  </div>
-  <div class="intro-card">
-    <div class="icon">📈</div>
-    <div class="label">Nível</div>
-    <div class="value">Iniciante</div>
-  </div>
-  <div class="intro-card">
-    <div class="icon">🔁</div>
-    <div class="label">Divisão</div>
-    <div class="value">Full Body A/B</div>
-  </div>
-</div>
-
-<!-- DIA A -->
-<div class="section">
-  <div class="week-tag">TREINO A — SEG / QUI</div>
-  <div class="section-header">
-    <div class="day-number">A</div>
-    <div class="day-info">
-      <div class="day-label">Treino A</div>
-      <h2>PEITO · COSTAS · OMBRO</h2>
-      <div class="day-focus">+ Bíceps e Tríceps como apoio</div>
+<!-- APP -->
+<div id="app">
+  <div class="header">
+    <div class="header-top">
+      <h1>MUSCLE <span>BEAR</span></h1>
+      <span class="badge-ev">⚗ Evidence-Based</span>
     </div>
+    <p class="sub">Academia de condomínio · Iniciante sedentário · 3×/semana</p>
   </div>
 
-  <div class="exercise-list">
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">🔥 Aquecimento — Esteira ou Bicicleta</div>
-        <div class="exercise-desc">Ritmo leve. Só pra aquecer o corpo e preparar as articulações.</div>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">10 min</span>
-        <span class="load-tag">LEVE</span>
-      </div>
-    </div>
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Supino na Máquina (Chest Press)</div>
-        <div class="exercise-desc">Prefira a máquina no início — mais seguro e ajuda a aprender o movimento. Desça devagar, suba com força.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=qmSOsrheLEg" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">20–30 kg</span>
-      </div>
-    </div>
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Remada na Máquina (Seated Row)</div>
-        <div class="exercise-desc">Puxe os cotovelos pra trás, não os braços. Mantenha o peito firme no apoio. Foco em sentir as costas.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=yOJVHH7MrcY" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">25–35 kg</span>
-      </div>
-    </div>
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Desenvolvimento de Ombros na Máquina</div>
-        <div class="exercise-desc">Empurra pra cima sem travar o cotovelo no topo. Desça controlado. Não levante o trapézio.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=TOQ9BpuPFuw" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">15–25 kg</span>
-      </div>
-    </div>
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Puxada na Máquina / Lat Pulldown</div>
-        <div class="exercise-desc">Puxe a barra até o peito. Abre bem o peito. Ótimo pra construir aquela largura de costas que define o corpo.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=V-Z_RntYhZg" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 10</span>
-        <span class="load-tag">25–40 kg</span>
-      </div>
-    </div>
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Rosca Direta com Halteres</div>
-        <div class="exercise-desc">Cotovelo fixo ao lado do corpo. Gire o pulso na subida. Desce sem jogar o peso.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=GC7zvd1yx80" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">6–10 kg</span>
-      </div>
-    </div>
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Tríceps Pulley (corda ou barra)</div>
-        <div class="exercise-desc">Cotovelo fixo. Empurra o cabo pra baixo até estender o braço. Sente queimar aí, tá bem.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=KhK5HWJfsrQ" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">15–20 kg</span>
-      </div>
-    </div>
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Prancha (Plank)</div>
-        <div class="exercise-desc">Core é fundamental pra tudo. Apoio nos antebraços e ponta dos pés. Barriga contraída, não deixa o bumbum subir.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=ESznfgPnNIo" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 20s</span>
-        <span class="load-tag">PESO CORPORAL</span>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- DIA B -->
-<div class="section">
-  <div class="week-tag">TREINO B — QUA / SEX</div>
-  <div class="section-header">
-    <div class="day-number">B</div>
-    <div class="day-info">
-      <div class="day-label">Treino B</div>
-      <h2>PERNAS · GLÚTEO · CORE</h2>
-      <div class="day-focus">+ Lombar e Abdômen</div>
-    </div>
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('a')">TREINO A</button>
+    <button class="tab-btn" onclick="showTab('b')">TREINO B</button>
+    <button class="tab-btn" onclick="showTab('tips')">GUIA</button>
   </div>
 
-  <div class="exercise-list">
+  <!-- ===== TREINO A ===== -->
+  <div class="page active" id="tab-a">
 
-    <div class="exercise-card">
+    <div class="week-strip">
       <div>
-        <div class="exercise-name">🔥 Aquecimento — Esteira ou Bicicleta</div>
-        <div class="exercise-desc">Aqueça bem as pernas. Pode adicionar agachamento sem peso pra soltar o joelho e quadril.</div>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">10 min</span>
-        <span class="load-tag">LEVE</span>
+        <div class="wlabel">TREINO A — Seg / Qui</div>
+        <div class="wsub">Peito · Costas · Ombros · Bíceps · Tríceps</div>
       </div>
     </div>
 
-    <div class="exercise-card">
+    <div class="science-box">
+      <strong>Base científica:</strong> ACSM (2026) recomenda treinar cada grupo muscular ≥2×/semana e acumular ~10 séries semanais para hipertrofia máxima. Prestes et al. (2016) indicam 10–15 reps e 2–3 séries na fase adaptativa do iniciante. Rhea et al. (2003): iniciantes respondem bem a ~60% do 1RM — cargas moderadas.
+    </div>
+
+    <div class="section-label">Aquecimento</div>
+
+    <!-- AQUECIMENTO -->
+    <div class="ex-card" id="ex-a0">
+      <div class="ex-card-header" onclick="toggle('ex-a0')">
+        <div class="ex-num warm">🔥</div>
+        <div class="ex-info">
+          <div class="ex-name">Esteira ou Bicicleta</div>
+          <div class="ex-meta">
+            <span class="tag tag-bw">8 minutos</span>
+            <span class="tag tag-rest">Ritmo leve</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">Ritmo leve — consegue falar sem ficar sem ar. Objetivo: elevar a temperatura corporal e aumentar o fluxo sanguíneo para as articulações. <strong>Não é pra cansar.</strong> Qualquer cardio serve.</p>
+        <a href="https://www.youtube.com/results?search_query=aquecimento+antes+da+musculação+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver no YouTube
+        </a>
+      </div>
+    </div>
+
+    <div class="section-label">Exercícios</div>
+
+    <!-- SUPINO HALTERES -->
+    <div class="ex-card" id="ex-a1">
+      <div class="ex-card-header" onclick="toggle('ex-a1')">
+        <div class="ex-num">1</div>
+        <div class="ex-info">
+          <div class="ex-name">Supino com Halteres no Banco</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 12 reps</span>
+            <span class="tag tag-load">6 kg cada mão</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Deite no banco com um halter em cada mão na altura do peito, cotovelos levemente abertos. <strong>Empurra pra cima em 2 segundos, desce em 3 segundos.</strong> Os halteres quase se tocam no topo — não trave o cotovelo. Desça até sentir o peito abrir.<br><br>
+          Músculo principal: peitoral maior. Secundários: deltóide anterior, tríceps.<br><br>
+          <strong>Por que 6kg?</strong> Para o sedentário total, 6kg por mão é carga real para 2×12 com técnica correta. Não tem como saber o peso exato sem testar — se chegar no 12º e sentir que poderia fazer 5 a mais facilmente, sobe pra 8kg.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=supino+com+halteres+no+banco+como+fazer+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+    <!-- REMADA -->
+    <div class="ex-card" id="ex-a2">
+      <div class="ex-card-header" onclick="toggle('ex-a2')">
+        <div class="ex-num">2</div>
+        <div class="ex-info">
+          <div class="ex-name">Remada com Halter (apoio no banco)</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 12 reps (cada lado)</span>
+            <span class="tag tag-load">7 kg</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Apoie um joelho e uma mão no banco. Costas paralelas ao chão. Segure o halter com a outra mão, braço estendido. <strong>Puxe o cotovelo pra trás e pra cima</strong> — como se estivesse ligando uma cortadeira de grama — até o halter chegar na lateral do peito. Desce controlado.<br><br>
+          Músculo principal: latíssimo do dorso (costas). Secundários: rombóides, bíceps.<br><br>
+          <strong>Dica para quem fica sentado:</strong> esse exercício corrige a postura encurvada. Foca em <em>sentir</em> as costas trabalhando, não o braço.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=remada+unilateral+com+halter+iniciante+como+fazer" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+    <!-- DESENVOLVIMENTO -->
+    <div class="ex-card" id="ex-a3">
+      <div class="ex-card-header" onclick="toggle('ex-a3')">
+        <div class="ex-num">3</div>
+        <div class="ex-info">
+          <div class="ex-name">Desenvolvimento de Ombros com Halteres</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 12 reps</span>
+            <span class="tag tag-load">4 kg cada mão</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Sente no banco (encosto em 90°). Halteres na altura das orelhas, cotovelos em L. <strong>Empurra pra cima até quase estender o braço</strong> (não trava o cotovelo). Desce controlado até a altura das orelhas.<br><br>
+          Músculo principal: deltóide. Secundários: tríceps, trapézio.<br><br>
+          <strong>Por que 4kg?</strong> Ombro é pequeno e fraco em iniciantes sedentários. 4kg é conservador mas honesto — muitos vão chegar na 10ª rep já sentindo. Sem ego aqui.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=desenvolvimento+ombro+halteres+sentado+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+    <!-- PUXADA NO PUXADOR / PULLEY (se tiver) -->
+    <div class="ex-card" id="ex-a4">
+      <div class="ex-card-header" onclick="toggle('ex-a4')">
+        <div class="ex-num">4</div>
+        <div class="ex-info">
+          <div class="ex-name">Puxada Alta (puxador) ou Remada no Cabo</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 10 reps</span>
+            <span class="tag tag-load">15 kg</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          <strong>Se tiver puxador na academia:</strong> sente, prenda os joelhos, agarre a barra com pegada larga. Puxe a barra até o peito — cotovelos apontam pra baixo e pra trás. Abre o peito. Sobe devagar.<br><br>
+          <strong>Sem puxador:</strong> faça mais uma série da remada com halter (exercício 2).<br><br>
+          Músculo principal: latíssimo do dorso. É esse exercício que vai criar a "largura" das costas ao longo do tempo.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=puxada+alta+frente+puxador+iniciante+como+fazer" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+    <!-- ROSCA -->
+    <div class="ex-card" id="ex-a5">
+      <div class="ex-card-header" onclick="toggle('ex-a5')">
+        <div class="ex-num">5</div>
+        <div class="ex-info">
+          <div class="ex-name">Rosca Direta com Halteres (alternada)</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 12 reps</span>
+            <span class="tag tag-load">5 kg cada mão</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Em pé, cotovelos colados ao lado do corpo. Sobe um braço de cada vez, girando o pulso na subida (supinação). <strong>Desce em 3 segundos</strong> — a descida é tão importante quanto a subida para o crescimento muscular (fase excêntrica).<br><br>
+          Músculo principal: bíceps braquial.<br><br>
+          <strong>Erro mais comum:</strong> balançar o corpo pra ajudar. Mantenha as costas retas — se estiver balançando, o peso está pesado demais.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=rosca+direta+alternada+halteres+iniciante+execução" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+    <!-- TRICEPS -->
+    <div class="ex-card" id="ex-a6">
+      <div class="ex-card-header" onclick="toggle('ex-a6')">
+        <div class="ex-num">6</div>
+        <div class="ex-info">
+          <div class="ex-name">Extensão de Tríceps com Halter (testa)</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 12 reps</span>
+            <span class="tag tag-load">4 kg cada mão</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Deite no banco. Segure um halter em cada mão, braços estendidos pra cima. <strong>Dobre apenas o cotovelo</strong>, abaixando o halter em direção à testa. Estende de volta. Cotovelo fica parado no ar o tempo todo — só o antebraço se move.<br><br>
+          <strong>Alternativa mais fácil:</strong> tríceps no puxador (triceps pushdown) se a academia tiver cabo. Use 10-12kg.<br><br>
+          Músculo: tríceps braquial (2/3 do braço — o tríceps que faz o braço parecer grande).
+        </p>
+        <a href="https://www.youtube.com/results?search_query=extensão+tríceps+testa+halter+banco+como+fazer" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+    <!-- ELEVAÇÃO LATERAL -->
+    <div class="ex-card" id="ex-a7">
+      <div class="ex-card-header" onclick="toggle('ex-a7')">
+        <div class="ex-num">7</div>
+        <div class="ex-info">
+          <div class="ex-name">Elevação Lateral com Halteres</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 15 reps</span>
+            <span class="tag tag-load">3 kg cada mão</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Em pé, halteres ao lado do corpo. Levanta os dois braços ao mesmo tempo, com leve flexão no cotovelo, até chegar na altura do ombro — como uma ave abrindo as asas. <strong>Desce super devagar (3–4 segundos).</strong><br><br>
+          3kg vai parecer leve na primeira rep e queimar na 12ª. Isso é normal — deltóide lateral é músculo pequeno e muito resistente.<br><br>
+          Músculo: deltóide medial. Dá a largura nos ombros que define o "V" do corpo e contribui muito para a estética muscle bear.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=elevação+lateral+halteres+execução+correta+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+    <!-- PRANCHA -->
+    <div class="ex-card" id="ex-a8">
+      <div class="ex-card-header" onclick="toggle('ex-a8')">
+        <div class="ex-num">8</div>
+        <div class="ex-info">
+          <div class="ex-name">Prancha (Plank)</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 20 segundos</span>
+            <span class="tag tag-bw">Peso corporal</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Apoio nos antebraços e pontas dos pés. Corpo reto como uma tábua — <strong>não sobe o bumbum, não deixa a barriga cair.</strong> Contrai o abdômen o tempo todo.<br><br>
+          20 segundos parece pouco, mas para quem nunca treinou é suficiente para começar. Aumente 5 segundos por semana.<br><br>
+          Core forte protege a coluna lombar — fundamental pra quem passa horas na cadeira.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=prancha+abdominal+como+fazer+corretamente+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+  </div><!-- end tab-a -->
+
+  <!-- ===== TREINO B ===== -->
+  <div class="page" id="tab-b">
+
+    <div class="week-strip">
       <div>
-        <div class="exercise-name">Leg Press 45°</div>
-        <div class="exercise-desc">Melhor amigo do iniciante. Pés na largura dos ombros. Desce até ~90° e empurra. Não trave o joelho no topo.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=waAxlYvtCcI" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">40–80 kg</span>
+        <div class="wlabel">TREINO B — Qua / Sex</div>
+        <div class="wsub">Pernas · Glúteos · Core · Panturrilha</div>
       </div>
     </div>
 
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Cadeira Extensora (Leg Extension)</div>
-        <div class="exercise-desc">Isola o quadríceps. Sobe com força, desce devagar (2–3 segundos). Ótimo pra fortalecer o joelho.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=Svq2T3L9oKo" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">20–30 kg</span>
-      </div>
+    <div class="science-box">
+      <strong>Por que pernas são prioridade?</strong> Glúteo e isquiotibiais enfraquecidos são quase universais em pessoas sedentárias com trabalho sentado. Além disso, os maiores grupos musculares (quadríceps, glúteos) liberam mais testosterona e hormônio do crescimento durante o treino — acelerando o ganho geral de massa (Kraemer & Ratamess, 2005).
     </div>
 
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Cadeira Flexora (Leg Curl)</div>
-        <div class="exercise-desc">Isola o posterior da coxa. Desce controlado. Sedentário costuma ter esse músculo fraco — dê atenção.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=E59lnzU_LE4" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">15–25 kg</span>
-      </div>
-    </div>
+    <div class="section-label">Aquecimento</div>
 
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Glúteo na Máquina (Abdutor ou Glúteo Coice)</div>
-        <div class="exercise-desc">Glúteo forte = postura melhor + coluna mais protegida. Ideal pra quem fica muito sentado.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=gPDntkB838U" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+    <div class="ex-card" id="ex-b0">
+      <div class="ex-card-header" onclick="toggle('ex-b0')">
+        <div class="ex-num warm">🔥</div>
+        <div class="ex-info">
+          <div class="ex-name">Bicicleta + Agachamento Livre sem Peso</div>
+          <div class="ex-meta">
+            <span class="tag tag-bw">8 min + 15 reps</span>
+            <span class="tag tag-rest">Leve</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
       </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 15</span>
-        <span class="load-tag">20–35 kg</span>
+      <div class="ex-detail">
+        <p class="ex-how">8 minutos de bicicleta leve, depois 15 agachamentos sem peso, bem devagar, pra soltar joelhos e quadril antes de colocar carga.</p>
+        <a href="https://www.youtube.com/results?search_query=agachamento+livre+sem+peso+mobilidade+aquecimento" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver aquecimento de pernas
+        </a>
       </div>
     </div>
 
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Panturrilha na Máquina (Calf Raise)</div>
-        <div class="exercise-desc">Sobe na ponta do pé e desce bem abaixo. Não tem pressa. Essa galera esquece de treinar panturrilha.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=mwglUoVSx4A" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 15</span>
-        <span class="load-tag">40–60 kg</span>
-      </div>
-    </div>
+    <div class="section-label">Exercícios</div>
 
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Hiperextensão Lombar</div>
-        <div class="exercise-desc">Fortalece a lombar — essencial pra quem trabalha sentado. Sobe até ficar alinhado com o corpo, não force acima.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=6Bg5woPBEA8" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
+    <!-- AGACHAMENTO GOBLET -->
+    <div class="ex-card" id="ex-b1">
+      <div class="ex-card-header" onclick="toggle('ex-b1')">
+        <div class="ex-num">1</div>
+        <div class="ex-info">
+          <div class="ex-name">Agachamento Goblet com Halter</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 12 reps</span>
+            <span class="tag tag-load">8 kg</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
       </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 12</span>
-        <span class="load-tag">PESO CORPORAL</span>
-      </div>
-    </div>
-
-    <div class="exercise-card">
-      <div>
-        <div class="exercise-name">Abdominal Crunch na Máquina</div>
-        <div class="exercise-desc">Mais seguro que o chão pro iniciante. Faz devagar, sente contrair o abdômen. Não usa impulso.</div>
-        <a class="video-btn" href="https://www.youtube.com/watch?v=pR7WtwTOOTw" target="_blank" rel="noopener noreferrer">Ver como fazer</a>
-      </div>
-      <div class="exercise-meta">
-        <span class="sets-reps">3 × 15</span>
-        <span class="load-tag">10–20 kg</span>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Segure um halter verticalmente pelas extremidades na altura do peito ("taça" — daí o nome goblet). Pés na largura dos ombros, ponta dos pés levemente pra fora. <strong>Desce até a coxa ficar paralela ao chão</strong> (ou o mais fundo que conseguir sem dor). Joelhos no alinhamento dos pés — não deixa entrar pra dentro.<br><br>
+          <strong>Por que goblet em vez de agachamento livre?</strong> O halter na frente do peito mantém o tronco ereto automaticamente — muito mais seguro e técnico para iniciantes. Recomendado por Dan John e validado em estudos de biomecânica.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=agachamento+goblet+halter+como+fazer+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
       </div>
     </div>
 
-  </div>
-</div>
-
-<!-- DESCANSO -->
-<div class="section" style="padding-top: 0;">
-  <div class="rest-card">
-    <div class="rest-icon">😴</div>
-    <h3>DESCANSO ENTRE SÉRIES: 60–90 SEGUNDOS</h3>
-    <p>Não se sente o treino no descanso — se sente na evolução. Respeite o intervalo.</p>
-  </div>
-</div>
-
-<!-- PROGRESSÃO -->
-<div class="section" style="padding-top: 0;">
-  <div class="section-header">
-    <div class="day-number" style="font-size: 40px;">📈</div>
-    <div class="day-info">
-      <div class="day-label">Como evoluir</div>
-      <h2>PROGRESSÃO DE CARGA</h2>
-      <div class="day-focus">O segredo do muscle bear tá na consistência</div>
+    <!-- AFUNDO -->
+    <div class="ex-card" id="ex-b2">
+      <div class="ex-card-header" onclick="toggle('ex-b2')">
+        <div class="ex-num">2</div>
+        <div class="ex-info">
+          <div class="ex-name">Afundo (Avanço) com Halteres</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 10 reps (cada perna)</span>
+            <span class="tag tag-load">4 kg cada mão</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Em pé, halteres nas mãos ao lado do corpo. Dê um passo grande pra frente com uma perna. <strong>Desça o joelho de trás em direção ao chão</strong> (sem encostar) — joelho da frente fica sobre o pé, não ultrapassa demais. Sobe empurrando com a perna da frente.<br><br>
+          <strong>Se não conseguir com halteres:</strong> começa sem peso. A estabilidade é o desafio aqui, não a carga.<br><br>
+          Músculos: quadríceps, glúteo, isquiotibiais. Excelente para corrigir desequilíbrios entre pernas (comum em sedentários).
+        </p>
+        <a href="https://www.youtube.com/results?search_query=afundo+avanço+com+halteres+como+fazer+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
     </div>
-  </div>
 
-  <div class="prog-section">
-    <h3>SEMANA A SEMANA</h3>
+    <!-- STIFF -->
+    <div class="ex-card" id="ex-b3">
+      <div class="ex-card-header" onclick="toggle('ex-b3')">
+        <div class="ex-num">3</div>
+        <div class="ex-info">
+          <div class="ex-name">Stiff (Terra Romano) com Halteres</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 12 reps</span>
+            <span class="tag tag-load">6 kg cada mão</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Em pé, halteres na frente das coxas. <strong>Incline o tronco pra frente empurrando o quadril pra trás</strong> — não dobra o joelho, mantém coluna reta. Desce até sentir puxar no posterior da coxa. Sobe contraindo o glúteo.<br><br>
+          <strong>Atenção à coluna:</strong> não arredonda as costas em nenhum momento. Se não consegue manter a coluna reta, desce menos.<br><br>
+          Músculos: isquiotibiais (posterior de coxa), glúteo, lombar. Fundamental para quem tem lombar fraca por ficar sentado.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=stiff+terra+romano+halteres+como+fazer+iniciante+coluna" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
 
-    <div class="prog-row">
-      <div class="prog-week">S1–S2</div>
-      <div class="prog-text">Aprenda os movimentos. Não se preocupe com carga. O mais importante agora é executar certo. Se terminar os 12 reps fácil, pode aumentar 2–5 kg na próxima semana.</div>
+    <!-- PONTE DE GLUTEO -->
+    <div class="ex-card" id="ex-b4">
+      <div class="ex-card-header" onclick="toggle('ex-b4')">
+        <div class="ex-num">4</div>
+        <div class="ex-info">
+          <div class="ex-name">Ponte de Glúteo (Hip Thrust no chão)</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">3 × 15 reps</span>
+            <span class="tag tag-bw">Peso corporal</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Deite de costas no colchonete. Pés no chão, joelhos dobrados. <strong>Empurra o quadril pra cima contraindo o glúteo no topo</strong> — segura 1 segundo. Desce devagar.<br><br>
+          Parece fácil nas primeiras reps. Na 12ª deve estar sentindo bem o glúteo queimar.<br><br>
+          <strong>Por que 3 séries aqui?</strong> Glúteo enfraquecido é o problema #1 de quem senta muito. Ele estabiliza a pelve, protege o joelho e a lombar. Merece atenção extra. Quando ficar fácil, coloque um halter de 8–10kg em cima do quadril.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=ponte+de+glúteo+hip+thrust+chão+iniciante+como+fazer" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
     </div>
-    <div class="prog-row">
-      <div class="prog-week">S3–S4</div>
-      <div class="prog-text">Aumente gradualmente. Se conseguiu 3×12 com facilidade em dois treinos seguidos, suba a carga. Se não conseguiu fechar as séries, mantém o peso.</div>
-    </div>
-    <div class="prog-row">
-      <div class="prog-week">S5–S8</div>
-      <div class="prog-text">Você vai sentir uma evolução real aqui. O corpo vai estar mais acostumado. Pode começar a variar os exercícios ou adicionar séries extras nos grupos que precisa mais.</div>
-    </div>
-    <div class="prog-row">
-      <div class="prog-week">S9+</div>
-      <div class="prog-text">Hora de conversar com um personal e avaliar o que tá funcionando. Talvez mudar a divisão pra A/B/C ou incluir exercícios compostos como agachamento livre e levantamento terra.</div>
-    </div>
-  </div>
-</div>
 
-<!-- DICAS -->
-<div class="section" style="padding-top: 0;">
-  <div class="section-header">
-    <div class="day-number" style="font-size: 40px;">💡</div>
-    <div class="day-info">
-      <div class="day-label">Fora da academia</div>
-      <h2>DICAS ESSENCIAIS</h2>
+    <!-- PANTURRILHA -->
+    <div class="ex-card" id="ex-b5">
+      <div class="ex-card-header" onclick="toggle('ex-b5')">
+        <div class="ex-num">5</div>
+        <div class="ex-info">
+          <div class="ex-name">Elevação de Panturrilha (Calf Raise)</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 20 reps</span>
+            <span class="tag tag-bw">Peso corporal (ou 6 kg cada mão)</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Em pé, mãos na parede ou encosto pra equilíbrio. Sobe na ponta dos pés o mais alto que conseguir — <strong>segura 1 segundo no topo</strong>. Desce lentamente, de preferência com o calcanhar abaixo do nível do pé (borda de degrau ou plataforma).<br><br>
+          Panturrilha responde bem a alto volume (mais repetições). 20 reps é o mínimo. Se ficar fácil, segura um halter de 6kg em cada mão.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=elevação+panturrilha+calf+raise+como+fazer+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
     </div>
-  </div>
 
-  <div class="tips-grid">
+    <!-- PRANCHA LATERAL -->
+    <div class="ex-card" id="ex-b6">
+      <div class="ex-card-header" onclick="toggle('ex-b6')">
+        <div class="ex-num">6</div>
+        <div class="ex-info">
+          <div class="ex-name">Prancha Lateral</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 15 segundos (cada lado)</span>
+            <span class="tag tag-bw">Peso corporal</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Deite de lado, apoio no antebraço e lateral do pé. Corpo reto — quadril não cai, não sobe. <strong>15 segundos de cada lado.</strong><br><br>
+          Se for difícil demais, apoie no joelho em vez do pé.<br><br>
+          Músculo: oblíquo abdominal e quadrado lombar. Estabilidade lateral da coluna — muito importante para quem passa horas na cadeira.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=prancha+lateral+como+fazer+iniciante+oblíquo" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+    <!-- ABDOMINAL -->
+    <div class="ex-card" id="ex-b7">
+      <div class="ex-card-header" onclick="toggle('ex-b7')">
+        <div class="ex-num">7</div>
+        <div class="ex-info">
+          <div class="ex-name">Crunch Abdominal</div>
+          <div class="ex-meta">
+            <span class="tag tag-series">2 × 15 reps</span>
+            <span class="tag tag-bw">Peso corporal</span>
+          </div>
+        </div>
+        <div class="ex-chevron">▾</div>
+      </div>
+      <div class="ex-detail">
+        <p class="ex-how">
+          Deite no colchonete, joelhos dobrados, pés no chão. Mãos atrás da cabeça ou cruzadas no peito. <strong>Sobe apenas o ombro do chão</strong> — não a lombar inteira. Expira na subida, inspira na descida. Desce devagar.<br><br>
+          Não entrelace os dedos atrás da cabeça puxando o pescoço — isso machuca. Deixe as mãos apenas apoiadas.
+        </p>
+        <a href="https://www.youtube.com/results?search_query=crunch+abdominal+correto+como+fazer+iniciante" target="_blank" class="yt-btn">
+          <span class="yt-icon">▶</span> Ver como fazer
+        </a>
+      </div>
+    </div>
+
+  </div><!-- end tab-b -->
+
+  <!-- ===== GUIA ===== -->
+  <div class="page" id="tab-tips">
+
+    <!-- RPE GUIDE -->
     <div class="tip-card">
-      <h4>🥩 NUTRIÇÃO</h4>
-      <ul>
-        <li>Coma proteína em toda refeição</li>
-        <li>Mínimo 1,5–2g de proteína por kg de peso</li>
-        <li>Não precisa dieta restritiva agora</li>
-        <li>Evite pular refeições</li>
-        <li>Hidrate — mínimo 2L de água por dia</li>
-      </ul>
+      <h3><span class="ico">🎯</span>Como escolher a carga certa</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Use o RPE (Percepção de Esforço) — mais prático do que % de 1RM para iniciantes. Rhea et al. (2003) confirmam que iniciantes não precisam de cargas máximas para hipertrofiar.</p>
+      <div class="rpe-grid">
+        <div class="rpe-item easy">
+          <div class="rpe-n">6/10</div>
+          <p>Fácil demais. Aumenta o peso.</p>
+        </div>
+        <div class="rpe-item ok">
+          <div class="rpe-n">7–8/10</div>
+          <p>✓ <strong style="color:var(--text)">Ideal.</strong> Difícil mas controlado.</p>
+        </div>
+        <div class="rpe-item hard">
+          <div class="rpe-n">9/10</div>
+          <p>Quase falha. Ok esporadicamente.</p>
+        </div>
+        <div class="rpe-item stop">
+          <div class="rpe-n">10/10</div>
+          <p>Falha muscular. Evite como iniciante.</p>
+        </div>
+      </div>
     </div>
-    <div class="tip-card">
-      <h4>😴 DESCANSO</h4>
-      <ul>
-        <li>Músculo cresce no descanso, não na academia</li>
-        <li>Durma 7–8h por noite</li>
-        <li>Não treine o mesmo grupo dois dias seguidos</li>
-        <li>Dor muscular leve é normal</li>
-        <li>Dor articular = pare e investigue</li>
-      </ul>
-    </div>
-    <div class="tip-card">
-      <h4>🧠 MENTALIDADE</h4>
-      <ul>
-        <li>Consistência > intensidade</li>
-        <li>Não compare com ninguém na academia</li>
-        <li>3 meses pra ver resultado visível</li>
-        <li>Muscle bear é uma jornada longa</li>
-        <li>Cada treino conta, mesmo os ruins</li>
-      </ul>
-    </div>
-    <div class="tip-card">
-      <h4>🪑 PARA QUEM SENTA MUITO</h4>
-      <ul>
-        <li>Mobilidade de quadril toda semana</li>
-        <li>Alongue o psoas (flexor do quadril)</li>
-        <li>Fortaleça glúteo — é prioridade</li>
-        <li>Corrija a postura no trabalho</li>
-        <li>Levanta da cadeira a cada 1h</li>
-      </ul>
-    </div>
-  </div>
-</div>
 
-<div class="footer">
-  Treino montado para perfil iniciante sedentário com objetivo muscle bear. Consulte um profissional de educação física para avaliação presencial. 🐻
-</div>
+    <!-- PROGRAMAÇÃO SEMANAL -->
+    <div class="tip-card">
+      <h3><span class="ico">📅</span>Calendário Semanal</h3>
+      <div class="tip-row"><span class="tip-ico">💪</span><span><strong>Segunda</strong> — Treino A</span></div>
+      <div class="tip-row"><span class="tip-ico">🦵</span><span><strong>Quarta</strong> — Treino B</span></div>
+      <div class="tip-row"><span class="tip-ico">💪</span><span><strong>Sexta</strong> — Treino A</span></div>
+      <div class="tip-row"><span class="tip-ico">🦵</span><span>Próxima Seg — Treino B <span style="color:var(--amber)">(alterna)</span></span></div>
+      <div class="tip-row"><span class="tip-ico">😴</span><span>Os outros dias = descanso ativo (caminhada, mobilidade)</span></div>
+    </div>
+
+    <!-- PROGRESSÃO -->
+    <div class="tip-card">
+      <h3><span class="ico">📈</span>Progressão de Carga</h3>
+      <div class="prog-week">
+        <div class="prog-wnum">S1</div>
+        <div class="prog-wtext"><strong>Aprendizado.</strong> Foca na técnica, não na carga. Pode reduzir os pesos sugeridos se precisar. Completou 2×12 com facilidade? Na próxima semana sobe 1–2kg.</div>
+      </div>
+      <div class="prog-week">
+        <div class="prog-wnum">S2</div>
+        <div class="prog-wtext"><strong>Adaptação neural.</strong> Seu sistema nervoso já estará mais eficiente. Vai sentir os exercícios ficando mais "naturais". Provavelmente conseguirá aumentar 1–2kg em algum exercício.</div>
+      </div>
+      <div class="prog-week">
+        <div class="prog-wnum">S3</div>
+        <div class="prog-wtext"><strong>Sobe para 3 séries.</strong> Se as 2 séries estão tranquilas, adicione uma terceira em cada exercício. Esse é o salto de volume recomendado por Prestes et al. (2016).</div>
+      </div>
+      <div class="prog-week">
+        <div class="prog-wnum">S4–8</div>
+        <div class="prog-wtext"><strong>Consolidação.</strong> Você vai notar resultados reais. Continue aumentando carga quando chegar no topo das reps sem dificuldade. Esse é o princípio de sobrecarga progressiva — o mais importante de qualquer treino.</div>
+      </div>
+      <div class="prog-week">
+        <div class="prog-wnum">S9+</div>
+        <div class="prog-wtext"><strong>Hora de rever.</strong> Converse com um profissional de educação física sobre mudar a divisão (ABC ou push/pull/legs) e incluir exercícios compostos como agachamento livre e levantamento terra.</div>
+      </div>
+    </div>
+
+    <!-- NUTRIÇÃO -->
+    <div class="tip-card">
+      <h3><span class="ico">🥩</span>Nutrição para Muscle Bear</h3>
+      <div class="tip-row"><span class="tip-ico">🍗</span><span><strong>Proteína:</strong> mínimo 1,6–2g por kg de peso corporal/dia. Divide em 4–5 refeições. (Phillips & Van Loon, 2011)</span></div>
+      <div class="tip-row"><span class="tip-ico">🍚</span><span><strong>Carboidrato:</strong> não é inimigo — é o combustível do treino. Batata, arroz, macarrão, pão.</span></div>
+      <div class="tip-row"><span class="tip-ico">💧</span><span><strong>Água:</strong> mínimo 35ml por kg de peso. Desidratação de 2% já prejudica força e concentração.</span></div>
+      <div class="tip-row"><span class="tip-ico">🌙</span><span><strong>Calorias:</strong> para ganhar massa, você precisa comer um pouco mais do que gasta. Não precisa contar calorias agora — apenas não pule refeições.</span></div>
+      <div class="tip-row"><span class="tip-ico">🚫</span><span><strong>Suplementos:</strong> não são necessários no início. Se quiser um, proteína whey pós-treino é o mais respaldado pela ciência.</span></div>
+    </div>
+
+    <!-- RECUPERAÇÃO -->
+    <div class="tip-card">
+      <h3><span class="ico">😴</span>Recuperação (onde o músculo cresce)</h3>
+      <div class="tip-row"><span class="tip-ico">💤</span><span><strong>Durma 7–9h.</strong> 90% do GH (hormônio do crescimento) é liberado durante o sono. Sem isso, o treino vai pela metade.</span></div>
+      <div class="tip-row"><span class="tip-ico">⏱</span><span><strong>Descanso entre séries:</strong> 60–90 segundos. Suficiente para recuperar sem esfriar.</span></div>
+      <div class="tip-row"><span class="tip-ico">📆</span><span><strong>Não treinar o mesmo grupo em dias seguidos.</strong> Músculo precisa de 48–72h para se recuperar e crescer.</span></div>
+      <div class="tip-row"><span class="tip-ico">🤕</span><span><strong>Dor muscular (DOMS):</strong> normal nas primeiras semanas. Dor nas articulações (joelho, ombro): pare o exercício.</span></div>
+    </div>
+
+    <!-- POSTURA -->
+    <div class="tip-card">
+      <h3><span class="ico">🪑</span>Prioridades para quem trabalha sentado</h3>
+      <div class="tip-row"><span class="tip-ico">🍑</span><span><strong>Glúteo fraco</strong> é o problema #1 de quem senta muito. Por isso o Treino B tem 3 séries de ponte de glúteo.</span></div>
+      <div class="tip-row"><span class="tip-ico">🔒</span><span><strong>Quadril encurtado (psoas tenso):</strong> levanta da cadeira a cada 1h e faz um alongamento de psoas por 30 segundos cada lado.</span></div>
+      <div class="tip-row"><span class="tip-ico">🦅</span><span><strong>Ombros arredondados:</strong> exercícios de costas (remada, puxada) corrigem isso ao longo do tempo. Postura melhora antes de qualquer mudança visual.</span></div>
+    </div>
+
+    <!-- REFERENCIAS -->
+    <div class="section-label">Referências Científicas</div>
+
+    <div class="ref-card"><strong>ACSM Position Stand 2026</strong> — Atualização de guidelines de treinamento resistido. Recomenda ≥2×/semana por grupo muscular, ~10 séries semanais para hipertrofia. Sintetiza 137 revisões sistemáticas com +30.000 participantes.</div>
+    <div class="ref-card"><strong>Prestes et al. (2016)</strong> — Prescrição e Periodização do Treinamento de Força em Academias. Recomenda 1–3 séries, 10–15 reps para iniciantes na fase adaptativa.</div>
+    <div class="ref-card"><strong>Rhea et al. (2003)</strong> — Meta-análise: iniciantes respondem otimamente a ~60% 1RM. Treino pesado demais precocemente aumenta risco de abandono e lesão.</div>
+    <div class="ref-card"><strong>Schoenfeld et al. (2017)</strong> — Volume matters: ≥10 séries semanais por grupo quase dobra hipertrofia vs. ≤5 séries. Journal of Strength & Conditioning Research.</div>
+    <div class="ref-card"><strong>Chandrasekaran et al. (2025)</strong> — Systematic Review: treinamento resistido em trabalhadores sedentários melhora saúde musculoesquelética, metabólica e psicológica.</div>
+
+    <div style="height:8px"></div>
+  </div><!-- end tab-tips -->
+
+</div><!-- end app -->
 
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
-}
+  // Splash
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const s = document.getElementById('splash');
+      s.style.opacity = '0';
+      setTimeout(() => s.remove(), 500);
+    }, 1800);
+  });
+
+  // Tabs
+  function showTab(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    document.querySelectorAll('.tab-btn')[['a','b','tips'].indexOf(id)].classList.add('active');
+  }
+
+  // Accordion
+  function toggle(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('expanded');
+  }
 </script>
 </body>
 </html>
